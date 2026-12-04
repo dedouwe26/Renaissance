@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "oxded.renaissance.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "renaissance",
+	"version": "${version}",
+	"name": "Renaissance",
+	"description": "This mod revamps the vanilla death experience.",
+	"authors": [
+		"0xDED"
+	],
+	"contact": {},
+	"license": "LGPL-3.0-or-later",
+	"icon": "assets/renaissance/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"oxded.renaissance.Renaissance"
+		],
+		"client": [
+			"oxded.renaissance.client.RenaissanceClient"
+		],
+		"fabric-datagen": [
+			"oxded.renaissance.client.RenaissanceDataGenerator"
+		]
+	},
+	"mixins": [
+		"renaissance.mixins.json",
+		{
+			"config": "renaissance.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

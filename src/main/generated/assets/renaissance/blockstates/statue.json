@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "renaissance:block/statue",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "renaissance:block/statue"
+    },
+    "facing=south": {
+      "model": "renaissance:block/statue",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "renaissance:block/statue",
+      "y": 270
+    }
+  }
+}

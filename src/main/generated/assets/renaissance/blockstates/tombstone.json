@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "renaissance:block/tombstone",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "renaissance:block/tombstone"
+    },
+    "facing=south": {
+      "model": "renaissance:block/tombstone",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "renaissance:block/tombstone",
+      "y": 270
+    }
+  }
+}

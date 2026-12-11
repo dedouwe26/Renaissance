@@ -1,0 +1,91 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"texture_size": [
+		32,
+		32
+	],
+	"textures": {
+		"particle": "#texture"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					0,
+					0,
+					14
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						8,
+						16
+					],
+					"texture": "#texture"
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						12,
+						8
+					],
+					"texture": "#texture"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						16,
+						16
+					],
+					"texture": "#texture"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						12,
+						8
+					],
+					"texture": "#texture"
+				},
+				"up": {
+					"uv": [
+						8,
+						4,
+						0,
+						0
+					],
+					"texture": "#texture"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						0,
+						4
+					],
+					"texture": "#texture"
+				}
+			}
+		}
+	]
+}

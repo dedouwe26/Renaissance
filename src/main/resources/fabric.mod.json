@@ -22,6 +22,7 @@
 			"oxded.renaissance.client.RenaissanceDataGenerator"
 		]
 	},
+	"accessWidener": "renaissance.classtweaker",
 	"mixins": [
 		"renaissance.mixins.json",
 		{

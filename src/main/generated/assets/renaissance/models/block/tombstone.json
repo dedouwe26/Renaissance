@@ -1,0 +1,6 @@
+{
+  "parent": "renaissance:block/vertical_slab",
+  "textures": {
+    "texture": "renaissance:block/tombstone"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "item.renaissance.flask_of_life": "Flask of Life",
+  "block.renaissance.statue": "Sacred Statue",
+  "block.renaissance.tombstone": "Tombstone",
+  "item.renaissance.flask_of_life.tooltip": "Gotten from the Sacred Statue, used to revive a player from a tombstone."
+}

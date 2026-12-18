@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.*;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
@@ -60,7 +61,10 @@ public final class LimboSystem {
     }
 
     public static boolean isInLimbo(Player player) {
-        return StorageSystem.getLives(player) == 0;
+        return StorageSystem.getLives(player) == 0 || isInTransition(player);
+    }
+    public static boolean isInTransition(Player player) {
+        return StorageSystem.getLives(player) == -2;
     }
 
     public static void enter(ServerPlayer player) {
@@ -76,7 +80,8 @@ public final class LimboSystem {
         vanish(player);
         player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, -1, 0, true, false, false));
     }
-    public static void exit(ServerPlayer player) {
+
+    private static void finalExit(ServerPlayer player) {
         StorageSystem.setLives(player, Config.MAX_LIVES);
         player.setInvisible(false);
         player.setInvulnerable(false);
@@ -84,6 +89,16 @@ public final class LimboSystem {
         player.getAbilities().invulnerable = false;
         player.setGameMode(player.level().getServer().getDefaultGameType());
         player.removeEffect(MobEffects.DARKNESS);
+    }
+
+    public static void exit(ServerPlayer player) {
+        StorageSystem.setLives(player, -2);
+        AnimationSystem.add(new AnimationSystem.CooldownAnimation<>(5 * 20) {
+            @Override
+            public void run(MinecraftServer server) {
+                finalExit(player);
+            }
+        });
     }
 
     private static void unvanish(ServerPlayer player) {

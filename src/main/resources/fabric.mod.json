@@ -19,7 +19,7 @@
 			"oxded.renaissance.client.RenaissanceClient"
 		],
 		"fabric-datagen": [
-			"oxded.renaissance.client.RenaissanceDataGenerator"
+			"oxded.renaissance.client.datagen.RenaissanceDataGenerator"
 		]
 	},
 	"accessWidener": "renaissance.classtweaker",

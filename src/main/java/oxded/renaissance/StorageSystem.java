@@ -8,7 +8,6 @@ public final class StorageSystem {
 
     }
 
-
     public static int getLives(Player player) {
         if (!player.hasAttached(Data.LIVES_ATTACHMENT)) return Config.MAX_LIVES;
         return player.getAttached(Data.LIVES_ATTACHMENT);

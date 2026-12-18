@@ -1,19 +1,20 @@
 {
-	"required": true,
-	"package": "oxded.renaissance.mixin",
-	"compatibilityLevel": "JAVA_21",
-	"mixins": [
-		"EntityMixin",
-		"FallOnBlockMixin",
-		"LivingEntityMixin",
-		"PlayerMixin",
-		"ServerPlayerMixin",
-		"WaypointTransmitterMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
+  "required": true,
+  "package": "oxded.renaissance.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EntityMixin",
+    "FallOnBlockMixin",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ServerPacketListenerMixin",
+    "ServerPlayerMixin",
+    "WaypointTransmitterMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
 	}
 }

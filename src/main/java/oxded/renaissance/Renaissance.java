@@ -22,6 +22,7 @@ public class Renaissance implements ModInitializer {
 		LiveSystem.initialize();
 		LimboSystem.initialize();
 		MotionSystem.initialize();
+		AnimationSystem.initialize();
 	}
 
 	public static Identifier id(String path) {

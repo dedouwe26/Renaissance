@@ -75,19 +75,4 @@ public class TombstoneBlock extends VerticalSlabBlock implements EntityBlock {
     public float getExplosionResistance() {
         return Blocks.OBSIDIAN.getExplosionResistance();
     }
-
-//    @Override
-//    public @NonNull BlockState playerWillDestroy(Level level, @NonNull BlockPos blockPos, @NonNull BlockState blockState, @NonNull Player player) {
-//        BlockEntity blockEntity = level.getBlockEntity(blockPos);
-//        if (blockEntity instanceof TombstoneBlockEntity be) {
-//            if (!level.isClientSide() && player.preventsBlockDrops() && !be.isEmpty()) {
-//                ItemStack itemStack = new ItemStack(oxded.renaissance.Blocks.TOMBSTONE);
-//                itemStack.applyComponents(blockEntity.collectComponents());
-//                ItemEntity itemEntity = new ItemEntity(level, blockPos.getX() + 0.5, blockPos.getY() + 0.5, blockPos.getZ() + 0.5, itemStack);
-//                itemEntity.setDefaultPickUpDelay();
-//                level.addFreshEntity(itemEntity);
-//            }
-//        }
-//        return super.playerWillDestroy(level, blockPos, blockState, player);
-//    }
 }

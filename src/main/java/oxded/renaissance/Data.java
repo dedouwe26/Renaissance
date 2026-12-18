@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.impl.attachment.AttachmentTypeImpl;
 import net.minecraft.core.Registry;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
@@ -25,6 +26,10 @@ public final class Data {
                     .persistent(Codec.INT).copyOnDeath()
                     .syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.all())
     );
+    public static final AttachmentType<Long> PRAYING_DAY_ATTACHMENT = AttachmentRegistry.create(Renaissance.id("praying_day"),
+            builder -> builder
+                    .persistent(Codec.LONG).copyOnDeath());
+
     public static final DataComponentType<String> NAME_COMPONENT = registerComponent("name", Codec.STRING, ByteBufCodecs.STRING_UTF8);
     public static final DataComponentType<UUID> OWNER_COMPONENT = registerComponent("owner", UUIDUtil.CODEC, UUIDUtil.STREAM_CODEC);
 

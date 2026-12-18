@@ -37,7 +37,7 @@ public final class LiveSystem {
     }
 
     public static int getLives(Player player) {
-        return StorageSystem.getLives(player);
+        return Math.clamp(StorageSystem.getLives(player), -1, Config.MAX_LIVES);
     }
     public static void setLives(ServerPlayer player, int lives) {
         if (lives == 0) {
@@ -55,12 +55,8 @@ public final class LiveSystem {
     public static void revive(ServerPlayer player, ServerLevel level, BlockPos pos, float yRot) {
         var c = pos.getCenter();
         player.teleportTo(level, c.x, c.y, c.z, Set.of(), yRot, 0, false);
-        c = player.getBoundingBox().getCenter();
-        double hw = player.getBbWidth() / 2;
-        double hh = player.getBbHeight() / 2;
-        level.sendParticles(ParticleTypes.WHITE_SMOKE, c.x, c.y, c.z, 20, hw, hh, hw, 0.05);
-        LimboSystem.exit(player);
         level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), TombstoneBlock.UPDATE_ALL);
+        LimboSystem.exit(player);
     }
 
     private static void placeTombstone(ServerPlayer player, ServerLevel level, BlockPos pos) {

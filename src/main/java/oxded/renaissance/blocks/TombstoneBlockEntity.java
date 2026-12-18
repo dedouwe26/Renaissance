@@ -1,11 +1,14 @@
 package oxded.renaissance.blocks;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import oxded.renaissance.BlockEntities;
@@ -46,6 +49,24 @@ public class TombstoneBlockEntity extends BlockEntity {
         super.collectImplicitComponents(builder);
         builder.set(Data.OWNER_COMPONENT, player);
         builder.set(Data.NAME_COMPONENT, name);
+    }
+
+    @Override
+    protected void saveAdditional(@NonNull ValueOutput valueOutput) {
+        super.saveAdditional(valueOutput);
+
+        if (player != null)
+            valueOutput.store("player", UUIDUtil.CODEC, player);
+        if (name != null)
+            valueOutput.putString("name", name);
+    }
+
+    @Override
+    protected void loadAdditional(@NonNull ValueInput valueInput) {
+        super.loadAdditional(valueInput);
+
+        player = valueInput.read("player", UUIDUtil.CODEC).orElse(null);
+        name = valueInput.getString("name").orElse(null);
     }
 
     public boolean isEmpty() {

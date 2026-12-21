@@ -38,7 +38,8 @@ public class ModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerator) {
-        itemModelGenerator.generateFlatItem(Items.FLASK_OF_LIFE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModelGenerator.generateFlatItem(Items.FLASK_OF_LIFE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(Items.REAPERS_SCYTHE, ModelTemplates.FLAT_HANDHELD_ITEM);
     }
 
     public static class BlockStateModelGenerator {

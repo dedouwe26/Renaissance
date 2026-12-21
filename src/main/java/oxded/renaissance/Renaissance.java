@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import oxded.renaissance.advancement.Criteria;
 
 public class Renaissance implements ModInitializer {
 	public static final String MOD_ID = "renaissance";
@@ -17,6 +18,7 @@ public class Renaissance implements ModInitializer {
 		BlockEntities.initialize();
 		Items.initialize();
 		Data.initialize();
+		Criteria.initialize();
 
 		StorageSystem.initialize();
 		LiveSystem.initialize();

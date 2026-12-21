@@ -24,7 +24,7 @@ public class AnimationSystem {
             ticksProcessed++;
             return ticksProcessed >= amountOfTicks;
         }
-        public abstract void run(T obj, int ticksProcessed);
+        protected abstract void run(T obj, int ticksProcessed);
     }
 
     public static abstract class CooldownAnimation<T> implements Animation<T> {
@@ -43,26 +43,52 @@ public class AnimationSystem {
             return false;
         }
 
-        public abstract void run(T obj);
+        protected abstract void run(T obj);
+    }
+
+    public static abstract class ImmediateAnimation<T> implements Animation<T> {
+        protected abstract void run(T obj);
+        @Override
+        public boolean tick(T obj) {
+            run(obj);
+            return true;
+        }
     }
 
     public static void initialize() {
-        ServerTickEvents.START_SERVER_TICK.register(AnimationSystem::animate);
+        ServerTickEvents.END_SERVER_TICK.register(AnimationSystem::animate);
     }
 
+    private static final Object mutex = new Object();
     private static final ArrayList<Animation<MinecraftServer>> animations = new ArrayList<>(1);
 
     public static int add(Animation<MinecraftServer> animation) {
-        animations.add(animation);
-        return animations.size() - 1;
+        synchronized (mutex) {
+            animations.add(animation);
+            return animations.size() - 1;
+        }
     }
 
     public static void remove(int index) {
-        if (animations.size() <= index || index < 0) return;
-        animations.remove(index);
+        synchronized (mutex) {
+            if (animations.size() <= index || index < 0) return;
+            animations.remove(index);
+        }
     }
 
     private static void animate(MinecraftServer server) {
-        animations.removeIf((a) -> a.tick(server));
+        if (animations.isEmpty()) return;
+        int size = animations.size();
+        ArrayList<Integer> toRemove = new ArrayList<>(animations.size());
+        // Loop is reverse, because otherwise when the first index is removed,
+        // the next indices are invalidated.
+        for (int i = animations.size() - 1; i >= 0; i--) {
+            if (animations.get(i).tick(server)) toRemove.add(i);
+        }
+        synchronized (mutex) {
+            for (int i : toRemove) {
+                animations.remove(i);
+            }
+        }
     }
 }

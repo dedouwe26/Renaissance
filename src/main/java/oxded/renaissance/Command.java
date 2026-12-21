@@ -80,7 +80,7 @@ public final class Command {
         var player = getPlayer(context);
 
         context.getSource().sendSuccess(() -> Component.literal("Banishing ").append(player.getName()).append("."), false);
-        LiveSystem.banish(player);
+        LiveSystem.banish(player, false);
 
         return SINGLE_SUCCESS;
     }

@@ -1,12 +1,14 @@
 package oxded.renaissance.blocks;
 
 import com.mojang.serialization.MapCodec;
+import it.unimi.dsi.fastutil.objects.Object2LongOpenCustomHashMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -20,6 +22,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import oxded.renaissance.Items;
+import oxded.renaissance.LimboSystem;
 import oxded.renaissance.LiveSystem;
 
 public class TombstoneBlock extends VerticalSlabBlock implements EntityBlock {
@@ -55,6 +58,7 @@ public class TombstoneBlock extends VerticalSlabBlock implements EntityBlock {
 
     @Override
     protected @NonNull InteractionResult useItemOn(@NonNull ItemStack itemStack, @NonNull BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        if (LimboSystem.isInLimbo(player)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (itemStack.getItem() != Items.FLASK_OF_LIFE) return super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
         if (!(level.getBlockEntity(blockPos) instanceof TombstoneBlockEntity be)) return super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
         var uuid = be.getPlayerUUID();
@@ -65,9 +69,9 @@ public class TombstoneBlock extends VerticalSlabBlock implements EntityBlock {
             ((ServerPlayer)player).sendSystemMessage(Component.literal("This one's soul is not online..."), true);
             return InteractionResult.SUCCESS;
         }
-        int slot = interactionHand == InteractionHand.OFF_HAND ? 99 : 98;
-        player.getInventory().removeItem(slot, 1);
-        LiveSystem.revive(revived, sl, blockPos, 0);
+        player.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
+        itemStack.consume(1, player);
+        LiveSystem.revive(revived, sl, blockPos, blockState.getValue(FACING).toYRot());
         return InteractionResult.SUCCESS;
     }
 

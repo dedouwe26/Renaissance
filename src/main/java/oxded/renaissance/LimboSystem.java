@@ -2,24 +2,17 @@ package oxded.renaissance;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.*;
-import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -31,6 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jspecify.annotations.Nullable;
+import oxded.renaissance.advancement.Criteria;
 
 import java.util.Collections;
 
@@ -77,39 +71,15 @@ public final class LimboSystem {
         player.setInvulnerable(true);
         player.setInvisible(true);
         player.getAbilities().invulnerable = true;
-        vanish(player);
-        player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, -1, 0, true, false, false));
-    }
-
-    private static void finalExit(ServerPlayer player) {
-        StorageSystem.setLives(player, Config.MAX_LIVES);
-        player.setInvisible(false);
-        player.setInvulnerable(false);
-        unvanish(player);
-        player.getAbilities().invulnerable = false;
-        player.setGameMode(player.level().getServer().getDefaultGameType());
-        player.removeEffect(MobEffects.DARKNESS);
+        Criteria.LIMBO.trigger(player, true);
     }
 
     public static void exit(ServerPlayer player) {
-        StorageSystem.setLives(player, -2);
-        AnimationSystem.add(new AnimationSystem.CooldownAnimation<>(5 * 20) {
-            @Override
-            public void run(MinecraftServer server) {
-                finalExit(player);
-            }
-        });
-    }
-
-    private static void unvanish(ServerPlayer player) {
-        broadcast(player.level().getServer(), ClientboundPlayerInfoUpdatePacket.createPlayerInitializing(Collections.singletonList(player)));
-    }
-    private static void vanish(ServerPlayer player) {
-        broadcast(player.level().getServer(), new ClientboundPlayerInfoRemovePacket(Collections.singletonList(player.getUUID())));
-    }
-    private static void broadcast(MinecraftServer server, Packet<?> packet) {
-        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            player.connection.send(packet);
-        }
+        StorageSystem.setLives(player, Config.MAX_LIVES);
+        player.setInvisible(false);
+        player.setInvulnerable(false);
+        player.getAbilities().invulnerable = false;
+        player.setGameMode(player.level().getServer().getDefaultGameType());
+        Criteria.LIMBO.trigger(player, false);
     }
 }

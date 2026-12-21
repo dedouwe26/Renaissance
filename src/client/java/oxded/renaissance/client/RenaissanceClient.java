@@ -8,5 +8,6 @@ public class RenaissanceClient implements ClientModInitializer {
 		// This entrypoint is suitable for setting up client-specific logic, such as rendering.
 		ClientAnimationSystem.initialize();
 		ClientLimboSystem.initialize();
+		HUDSystem.initialize();
 	}
 }

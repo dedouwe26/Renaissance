@@ -89,7 +89,7 @@ public final class Command {
         var requester = context.getSource().getPlayer();
         if (requester == null) return -1;
         context.getSource().sendSuccess(() -> Component.literal("Reviving ").append(player.getName()).append("."), false);
-        LiveSystem.revive(player, context.getSource().getLevel(), requester.blockPosition(), requester.yHeadRot);
+        LiveSystem.revive(requester, player, context.getSource().getLevel(), requester.blockPosition(), requester.yHeadRot);
 
         return SINGLE_SUCCESS;
     }

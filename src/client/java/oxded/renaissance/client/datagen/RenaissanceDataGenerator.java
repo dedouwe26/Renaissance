@@ -2,10 +2,7 @@ package oxded.renaissance.client.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-import oxded.renaissance.datagen.BlockLootTableProvider;
-import oxded.renaissance.datagen.BlockTagProvider;
-import oxded.renaissance.datagen.ItemTagProvider;
-import oxded.renaissance.datagen.RecipeProvider;
+import oxded.renaissance.datagen.*;
 import oxded.renaissance.worldgen.WorldgenProvider;
 
 public class RenaissanceDataGenerator implements DataGeneratorEntrypoint {
@@ -18,5 +15,6 @@ public class RenaissanceDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(BlockTagProvider::new);
 		pack.addProvider(ItemTagProvider::new);
 		pack.addProvider(RecipeProvider::new);
+		pack.addProvider(AdvancementProvider::new);
 	}
 }

@@ -8,5 +8,5 @@ public final class Criteria {
 
     }
 
-    public static final LimboCriterion LIMBO = CriteriaTriggers.register(Renaissance.MOD_ID+":enter_limbo", new LimboCriterion());
+    public static final LifeCriterion LIFE = CriteriaTriggers.register(Renaissance.MOD_ID+":life", new LifeCriterion());
 }

@@ -63,15 +63,15 @@ public class TombstoneBlock extends VerticalSlabBlock implements EntityBlock {
         if (!(level.getBlockEntity(blockPos) instanceof TombstoneBlockEntity be)) return super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
         var uuid = be.getPlayerUUID();
         if (uuid == null) return super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
-        if (!(level instanceof ServerLevel sl)) return InteractionResult.SUCCESS;
+        if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer reviver)) return InteractionResult.SUCCESS;
         var revived = sl.getServer().getPlayerList().getPlayer(uuid);
         if (revived == null) {
-            ((ServerPlayer)player).sendSystemMessage(Component.literal("This one's soul is not online..."), true);
+            reviver.sendSystemMessage(Component.literal("This one's soul is not online..."), true);
             return InteractionResult.SUCCESS;
         }
         player.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
         itemStack.consume(1, player);
-        LiveSystem.revive(revived, sl, blockPos, blockState.getValue(FACING).toYRot());
+        LiveSystem.revive(reviver, revived, sl, blockPos, blockState.getValue(FACING).toYRot());
         return InteractionResult.SUCCESS;
     }
 

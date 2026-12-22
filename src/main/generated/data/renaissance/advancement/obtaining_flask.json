@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "obtained_flask": {
+      "conditions": {
+        "items": [
+          {
+            "items": "renaissance:flask_of_life"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": "Don't throw it at me!",
+    "icon": {
+      "count": 1,
+      "id": "renaissance:flask_of_life"
+    },
+    "title": "A higher being?"
+  },
+  "requirements": [
+    [
+      "obtained_flask"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

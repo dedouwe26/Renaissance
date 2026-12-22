@@ -1,0 +1,26 @@
+{
+  "parent": "renaissance:obtaining_flask",
+  "criteria": {
+    "revived_player": {
+      "conditions": {
+        "event": "revived_someone"
+      },
+      "trigger": "renaissance:life"
+    }
+  },
+  "display": {
+    "description": "All that effort...",
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:fishing_rod"
+    },
+    "title": "A Helping Hand"
+  },
+  "requirements": [
+    [
+      "revived_player"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

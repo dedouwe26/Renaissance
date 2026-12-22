@@ -4,5 +4,6 @@
   "block.renaissance.statue": "Sacred Statue",
   "block.renaissance.tombstone": "Tombstone",
   "item.renaissance.flask_of_life.tooltip": "Gotten from the Sacred Statue, used to revive a player from a tombstone.",
-  "item.renaissance.reapers_scythe.tooltip": "Used to reclaim life. Make sure to use it on living humanoids, and sparingly."
+  "item.renaissance.reapers_scythe.tooltip": "Used to reclaim life. Make sure to use it on living humanoids, and sparingly.",
+  "tag.item.renaissance.life_essence": "Life essence"
 }

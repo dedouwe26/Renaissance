@@ -1,0 +1,27 @@
+{
+  "parent": "renaissance:entering_limbo",
+  "criteria": {
+    "exited_limbo": {
+      "conditions": {
+        "event": "got_revived"
+      },
+      "trigger": "renaissance:life"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": "Getting pushed out of limbo.",
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:poppy"
+    },
+    "title": "I'm not coming back"
+  },
+  "requirements": [
+    [
+      "exited_limbo"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

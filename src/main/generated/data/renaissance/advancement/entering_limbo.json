@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "entered_limbo": {
+      "conditions": {
+        "event": "got_banished"
+      },
+      "trigger": "renaissance:life"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": "Getting pulled into limbo.",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:wither_rose"
+    },
+    "title": "Checking in"
+  },
+  "requirements": [
+    [
+      "entered_limbo"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -5,28 +5,20 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.core.Position;
 import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Witch;
 import net.minecraft.world.entity.monster.illager.AbstractIllager;
-import net.minecraft.world.entity.monster.illager.Pillager;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
-import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.gamerules.GameRules;
-import net.minecraft.world.level.levelgen.DensityFunctions;
-import net.minecraft.world.level.storage.LevelData;
-import net.minecraft.world.phys.Vec2;
-import org.joml.Vector2i;
+import oxded.renaissance.advancement.Criteria;
+import oxded.renaissance.advancement.LifeCriterion;
 import oxded.renaissance.blocks.TombstoneBlock;
 import oxded.renaissance.blocks.TombstoneBlockEntity;
 
@@ -87,6 +79,7 @@ public final class LiveSystem {
         int lives = getLives(player);
         if (lives <= 0) return;
         lives --;
+        Criteria.LIFE.trigger(player, LifeCriterion.Event.RemovedLife);
         if (lives == 0) {
             banish(player, true);
         } else {
@@ -108,6 +101,7 @@ public final class LiveSystem {
     public static void addLive(ServerPlayer p) {
         int lives = getLives(p);
         if (lives < 1 || lives >= Config.MAX_LIVES) return;
+        Criteria.LIFE.trigger(p, LifeCriterion.Event.AddedLife);
         setLives(p, lives+1);
     }
 
@@ -119,7 +113,7 @@ public final class LiveSystem {
         placeTombstone(player, player.level(), player.blockPosition());
         LimboSystem.enter(player);
     }
-    public static void revive(ServerPlayer player, ServerLevel level, BlockPos pos, float yRot) {
+    public static void revive(ServerPlayer reviver, ServerPlayer player, ServerLevel level, BlockPos pos, float yRot) {
         var c = pos.getCenter();
         player.teleportTo(level, c.x, c.y, c.z, Set.of(), yRot, 0, false);
         level.removeBlock(pos, false);
@@ -129,6 +123,7 @@ public final class LiveSystem {
         AnimationSystem.add(new AnimationSystem.CooldownAnimation<>(Config.TRANSITION_TIME) {
             @Override
             public void run(MinecraftServer server) {
+                Criteria.LIFE.trigger(reviver, LifeCriterion.Event.RevivedSomeone);
                 LimboSystem.exit(player);
             }
         });

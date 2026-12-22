@@ -1,0 +1,26 @@
+{
+  "parent": "renaissance:obtaining_flask",
+  "criteria": {
+    "added_life": {
+      "conditions": {
+        "event": "added_life"
+      },
+      "trigger": "renaissance:life"
+    }
+  },
+  "display": {
+    "description": "Feel that on your hands?",
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "renaissance:reapers_scythe"
+    },
+    "title": "A life for a life"
+  },
+  "requirements": [
+    [
+      "added_life"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

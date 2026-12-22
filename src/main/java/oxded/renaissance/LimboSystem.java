@@ -25,6 +25,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jspecify.annotations.Nullable;
 import oxded.renaissance.advancement.Criteria;
+import oxded.renaissance.advancement.LifeCriterion;
 
 import java.util.Collections;
 
@@ -71,7 +72,7 @@ public final class LimboSystem {
         player.setInvulnerable(true);
         player.setInvisible(true);
         player.getAbilities().invulnerable = true;
-        Criteria.LIMBO.trigger(player, true);
+        Criteria.LIFE.trigger(player, LifeCriterion.Event.GotBanished);
     }
 
     public static void exit(ServerPlayer player) {
@@ -80,6 +81,6 @@ public final class LimboSystem {
         player.setInvulnerable(false);
         player.getAbilities().invulnerable = false;
         player.setGameMode(player.level().getServer().getDefaultGameType());
-        Criteria.LIMBO.trigger(player, false);
+        Criteria.LIFE.trigger(player, LifeCriterion.Event.GotRevived);
     }
 }

@@ -19,6 +19,7 @@ public class Renaissance implements ModInitializer {
 		Items.initialize();
 		Data.initialize();
 		Criteria.initialize();
+		Sounds.initialize();
 
 		StorageSystem.initialize();
 		LiveSystem.initialize();

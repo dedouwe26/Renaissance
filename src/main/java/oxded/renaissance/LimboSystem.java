@@ -10,6 +10,8 @@ import net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -17,10 +19,12 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jspecify.annotations.Nullable;
@@ -73,6 +77,16 @@ public final class LimboSystem {
         player.setInvisible(true);
         player.getAbilities().invulnerable = true;
         Criteria.LIFE.trigger(player, LifeCriterion.Event.GotBanished);
+        var level = player.level();
+        final int radius = 20;
+        player.playSound(Sounds.LIMBO_ENTER);
+        for (var p : level.players()) {
+            if (new AABB(player.getX()-radius, player.getY()-radius, player.getZ()+radius, player.getX()+radius, player.getY()+radius, player.getZ()+radius)
+                    .contains(player.getX(), player.getY(), player.getZ()) && p != player
+            ) {
+                p.playSound(Sounds.LIMBO_ENTER_NEARBY);
+            }
+        }
     }
 
     public static void exit(ServerPlayer player) {
@@ -82,5 +96,6 @@ public final class LimboSystem {
         player.getAbilities().invulnerable = false;
         player.setGameMode(player.level().getServer().getDefaultGameType());
         Criteria.LIFE.trigger(player, LifeCriterion.Event.GotRevived);
+        player.playSound(Sounds.LIMBO_EXIT);
     }
 }

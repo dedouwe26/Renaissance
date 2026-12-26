@@ -16,6 +16,7 @@ import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import oxded.renaissance.datagen.JukeboxSongProvider;
 import oxded.renaissance.items.FlaskOfLifeItem;
 import oxded.renaissance.items.ReapersScytheItem;
 
@@ -39,6 +40,8 @@ public final class Items {
 
     public static final FlaskOfLifeItem FLASK_OF_LIFE = register("flask_of_life", FlaskOfLifeItem::new, new Item.Properties());
     public static final ReapersScytheItem REAPERS_SCYTHE = register("reapers_scythe", ReapersScytheItem::new, scythe(new Item.Properties(), LIFE_ESSENCE_MATERIAL));
+
+    public static final Item LIMBO_DISC = register("limbo_disc", Item::new, new Item.Properties().jukeboxPlayable(JukeboxSongProvider.LIMBO));
 
     public static Item.Properties scythe(Item.Properties properties, ToolMaterial material) {
         HolderGetter<Block> holderGetter = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);

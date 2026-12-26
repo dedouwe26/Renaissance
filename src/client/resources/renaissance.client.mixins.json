@@ -5,7 +5,8 @@
   "client": [
     "AvatarRendererMixin",
     "AvatarRenderStateMixin",
-    "FogRendererMixin"
+    "FogRendererMixin",
+    "MinecraftMixin"
   ],
   "injectors": {
     "defaultRequire": 1

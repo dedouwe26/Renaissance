@@ -11,6 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import oxded.renaissance.LimboSystem;
 import oxded.renaissance.Renaissance;
+import oxded.renaissance.Sounds;
 
 public final class ClientLimboSystem {
     public static final Identifier LIMBO_POST_EFFECT = Renaissance.id("limbo");
@@ -86,6 +87,8 @@ public final class ClientLimboSystem {
         } else {
             if (renderer.currentPostEffect() == LIMBO_POST_EFFECT)
                 client.gameRenderer.clearPostEffect();
+            if (client.getMusicManager().isPlayingMusic(Sounds.LIMBO_MUSIC))
+                client.getMusicManager().stopPlaying(Sounds.LIMBO_MUSIC);
         }
     }
 }

@@ -5,5 +5,7 @@
   "block.renaissance.tombstone": "Tombstone",
   "item.renaissance.flask_of_life.tooltip": "Gotten from the Sacred Statue, used to revive a player from a tombstone.",
   "item.renaissance.reapers_scythe.tooltip": "Used to reclaim life. Make sure to use it on living humanoids, and sparingly.",
-  "tag.item.renaissance.life_essence": "Life essence"
+  "tag.item.renaissance.life_essence": "Life essence",
+  "item.renaissance.limbo_disc.desc": "Allie9922 - Limbo",
+  "item.renaissance.limbo_disc": "Music Disc"
 }
